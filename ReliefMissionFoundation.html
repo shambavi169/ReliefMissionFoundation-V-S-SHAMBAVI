@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relief Mission Foundation | Ek Kadam Rahat ki aur</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (Styling Framework) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#2962FF',    // Vibrant Blue 
+                            pink: '#F50057',    // Vibrant Pink 
+                            yellow: '#FFD600',  // Vibrant Yellow 
+                            purple: '#AA00FF',  // Vibrant Purple 
+                            black: '#121212',   // Deep Black 
+                            white: '#FFFFFF',   // White
+                            light: '#F3F4F6'    // Light Gray
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['"Outfit"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Basic Custom Styles */
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; }
+        
+        /* Hero Image Background */
+        .hero-bg {
+            background-image: linear-gradient(rgba(41, 98, 255, 0.6), rgba(170, 0, 255, 0.6)), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Hover Effects */
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Gradient Background Helper */
+        .gradient-bg {
+            background: linear-gradient(135deg, #2962FF 0%, #AA00FF 100%);
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-brand-white text-brand-black antialiased overflow-x-hidden">
+
+    <!-- Top Info Bar (Desktop Only) -->
+    <div class="bg-brand-black text-white py-2 text-sm hidden md:block">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-6">
+                <span><i class="fas fa-phone-alt mr-2 text-brand-pink"></i> +91 7428411323</span>
+                <span><i class="fas fa-envelope mr-2 text-brand-pink"></i> info@reliefmissionfoundation.org</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="opacity-80">Follow us:</span>
+                <a href="#" class="hover:text-brand-yellow transition"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-brand-yellow transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-brand-yellow transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-yellow transition"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo Section -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <img src="https://media.licdn.com/dms/image/v2/D560BAQGzz2djSWdEAw/company-logo_200_200/B56Zf5Y5qWHcAI-/0/1752235745089/reliefmissionfoundation_logo?e=2147483647&v=beta&t=AhmiwvtYVPUuX1a9X7KYMgNgAdI_KvGTPULhvSJVPS0" alt="Logo" class="h-12 w-12 rounded-full object-cover shadow-sm">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold font-heading leading-tight text-brand-blue">Relief Mission</span>
+                        <span class="text-xs font-semibold tracking-wider text-brand-pink">FOUNDATION</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu Links -->
+                <div class="hidden md:flex items-center space-x-8 font-medium text-gray-600">
+                    <a href="#home" class="hover:text-brand-pink transition">Home</a>
+                    <a href="#about" class="hover:text-brand-pink transition">About Us</a>
+                    <a href="#programs" class="hover:text-brand-pink transition">Programs</a>
+                    <a href="#impact" class="hover:text-brand-pink transition">Impact</a>
+                    <a href="#contact" class="hover:text-brand-pink transition">Contact</a>
+                    <a href="#donate" class="bg-brand-pink text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-brand-purple transition transform hover:-translate-y-0.5">
+                        Donate Now <i class="fas fa-heart ml-2 text-brand-yellow"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button id="menu-btn" class="md:hidden text-brand-black focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-gray-100">
+            <div class="flex flex-col px-6 py-4 space-y-4">
+                <a href="#home" class="text-brand-black hover:text-brand-pink font-medium">Home</a>
+                <a href="#about" class="text-brand-black hover:text-brand-pink font-medium">About Us</a>
+                <a href="#programs" class="text-brand-black hover:text-brand-pink font-medium">Programs</a>
+                <a href="#impact" class="text-brand-black hover:text-brand-pink font-medium">Impact</a>
+                <a href="#contact" class="text-brand-black hover:text-brand-pink font-medium">Contact</a>
+                <a href="#donate" class="text-center bg-brand-pink text-white py-3 rounded-lg font-bold">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-[90vh] flex items-center relative">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-black/80 to-brand-blue/30"></div>
+        <div class="container mx-auto px-6 relative z-10 text-white">
+            <div class="max-w-2xl">
+                <span class="bg-brand-yellow text-brand-black px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wide mb-6 inline-block">Ek Kadam Rahat Ki Aur...</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold font-heading leading-tight mb-6">
+                    Put Your Faith <br> Into <span class="text-brand-pink">Action.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-100 mb-8 leading-relaxed">
+                    Make someone's life by giving of yours. We provide medical support, education, and shelter to those who need it most.
+                </p>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-4">
+                    <a href="#donate" class="bg-brand-pink text-white px-8 py-4 rounded-full font-bold text-lg text-center shadow-lg hover:bg-brand-white hover:text-brand-pink transition">
+                        Start Donating
+                    </a>
+                    <a href="#programs" class="bg-white/10 backdrop-blur-md border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg text-center hover:bg-brand-yellow hover:border-brand-yellow hover:text-brand-black transition">
+                        View Our Work
+                    </a>
+                    <a href="#contact" class="bg-white/10 backdrop-blur-md border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg text-center hover:bg-brand-purple hover:border-brand-purple hover:text-white transition">
+                        Internship Programs
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white opacity-70">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-brand-white relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-pink/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-blue/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Us" class="rounded-2xl shadow-2xl z-10 relative">
+                        <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-brand-yellow rounded-2xl -z-0"></div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h4 class="text-brand-pink font-bold uppercase tracking-wider mb-2">About Us</h4>
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading text-brand-black mb-6">Welcome to Relief Mission Foundation</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Situated in Jaipur, Relief Mission Foundation is a registered charitable trust dedicated to bridging the gap between donors and the needy. Our aim is to create strong relationships to generate funds for the well-being of children and underprivileged individuals.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        With your help, we work 24/7 to provide nutritional food, medical assistance, and education to ensure every child has a robust upbringing.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-brand-blue text-xl"></i>
+                            <span class="font-semibold text-brand-black">Medical Support</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-brand-blue text-xl"></i>
+                            <span class="font-semibold text-brand-black">Child Education</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-brand-purple text-xl"></i>
+                            <span class="font-semibold text-brand-black">Women Empowerment</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-brand-pink text-xl"></i>
+                            <span class="font-semibold text-brand-black">Animal Welfare</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Grid -->
+    <section id="programs" class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h4 class="text-brand-blue font-bold uppercase tracking-wider mb-2">Our Causes</h4>
+                <h2 class="text-4xl font-bold font-heading text-brand-black">How We Serve Humanity</h2>
+                <div class="w-24 h-1 bg-brand-pink mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1: Medical -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group border border-gray-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Medical Support" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Health</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brand-black mb-3">Medical Emergency</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            We provide financial assistance to sick children who lack medical facilities and money, ensuring they get proper treatment.
+                        </p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div class="bg-brand-blue h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mb-6 text-sm font-semibold">
+                            <span class="text-brand-blue">Raised: ₹75k</span>
+                            <span class="text-gray-400">Goal: ₹100k</span>
+                        </div>
+                        <a href="#donate" class="block w-full text-center border-2 border-brand-blue text-brand-blue font-bold py-2 rounded-lg hover:bg-brand-blue hover:text-white transition">Donate Now</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Education -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group border border-gray-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Education" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-yellow text-brand-black text-xs font-bold px-3 py-1 rounded-full">Education</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brand-black mb-3">Education Campaign</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            Education is a right, not a privilege. We help children access primary and secondary education to build strong shoulders for our nation.
+                        </p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div class="bg-brand-yellow h-2 rounded-full" style="width: 60%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mb-6 text-sm font-semibold">
+                            <span class="text-brand-black">Raised: ₹60k</span>
+                            <span class="text-gray-400">Goal: ₹100k</span>
+                        </div>
+                        <a href="#donate" class="block w-full text-center border-2 border-brand-yellow text-brand-black font-bold py-2 rounded-lg hover:bg-brand-yellow hover:text-brand-black transition">Donate Now</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Women Empowerment -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group border border-gray-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Women Empowerment" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-purple text-white text-xs font-bold px-3 py-1 rounded-full">Empowerment</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brand-black mb-3">Women Empowerment</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            Giving power to women to flourish financially, academically, and socially. We support initiatives for equal opportunities.
+                        </p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+                            <div class="bg-brand-purple h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mb-6 text-sm font-semibold">
+                            <span class="text-brand-purple">Raised: ₹45k</span>
+                            <span class="text-gray-400">Goal: ₹100k</span>
+                        </div>
+                        <a href="#donate" class="block w-full text-center border-2 border-brand-purple text-brand-purple font-bold py-2 rounded-lg hover:bg-brand-purple hover:text-white transition">Donate Now</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Nature -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group border border-gray-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="data:image/jpeg;base64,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" alt="Planting Trees" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">Environment</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brand-black mb-3">Plant a Life</h3>
+                        <p class="text-gray-600 mb-6">
+                            "If you save a tree, you save so many lives." We actively plant trees to provide fresh air and reduce pollution.
+                        </p>
+                        <a href="#donate" class="text-brand-pink font-bold hover:text-brand-blue transition flex items-center">Support Nature <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Animals -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group border border-gray-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://media.istockphoto.com/id/693543164/photo/street-dog-and-ginger-kitten-feeding-food-in-car-junkyard.jpg?s=612x612&w=0&k=20&c=bWtlHRoh7rQoF4EObNIqzkCXPYf7voSqBqBeLGh1vqQ=" alt="Animal Feeding" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-pink text-white text-xs font-bold px-3 py-1 rounded-full">Animal Welfare</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brand-black mb-3">Animal Feeding</h3>
+                        <p class="text-gray-600 mb-6">
+                            Giving the gift of life to street animals. We feed and care for strays, enriching the lives of those who cannot speak for themselves.
+                        </p>
+                        <a href="#donate" class="text-brand-pink font-bold hover:text-brand-blue transition flex items-center">Feed an Animal <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+
+                <!-- Card 6: Shelter -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover group border border-gray-100">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3YZ3kLtj-74KxSJDscBoO55LN4PJp6ORwDg&s" alt="Shelter" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-blue text-white text-xs font-bold px-3 py-1 rounded-full">Shelter</div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-brand-black mb-3">Shelter for Homeless</h3>
+                        <p class="text-gray-600 mb-6">
+                            Homelessness is not a choice. We provide shelter and livelihood opportunities to children and families living on the streets.
+                        </p>
+                        <a href="#donate" class="text-brand-pink font-bold hover:text-brand-blue transition flex items-center">Give Shelter <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Stats -->
+    <section id="impact" class="py-16 gradient-bg text-white relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-5xl font-bold text-brand-yellow mb-2">500+</div>
+                    <div class="text-lg opacity-90">Children Helped</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-brand-yellow mb-2">100+</div>
+                    <div class="text-lg opacity-90">Women Empowered</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-brand-yellow mb-2">24/7</div>
+                    <div class="text-lg opacity-90">Medical Support</div>
+                </div>
+                <div>
+                    <div class="text-5xl font-bold text-brand-yellow mb-2">1000+</div>
+                    <div class="text-lg opacity-90">Trees Planted</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 relative overflow-hidden bg-brand-black">
+        <div class="absolute inset-0">
+            <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-purple opacity-30 rounded-full blur-3xl"></div>
+            <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-brand-blue opacity-30 rounded-full blur-3xl"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10 text-center text-white">
+            <h2 class="text-3xl md:text-5xl font-bold font-heading mb-6">"I won't give up on you, <br> so don't give up on <span class="text-brand-pink">me</span>."</h2>
+            <p class="text-xl opacity-90 mb-10 max-w-2xl mx-auto">Your small contribution creates a massive impact. Join us in making the world a better place for those who need it most.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#donate" class="bg-brand-pink text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-white hover:text-brand-pink transition transform hover:-translate-y-1">
+                    Donate Now
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-brand-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-white hover:text-brand-black transition">
+                    Join as Volunteer
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-black text-gray-300 pt-16 pb-8 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <img src="https://media.licdn.com/dms/image/v2/D560BAQGzz2djSWdEAw/company-logo_200_200/B56Zf5Y5qWHcAI-/0/1752235745089/reliefmissionfoundation_logo?e=2147483647&v=beta&t=AhmiwvtYVPUuX1a9X7KYMgNgAdI_KvGTPULhvSJVPS0" alt="Relief Mission Foundation Logo" class="h-10 w-10 rounded-full object-cover">
+                        <div class="flex flex-col">
+                            <span class="text-xl font-bold text-white font-heading">Relief Mission</span>
+                            <span class="text-xs font-semibold text-brand-pink">FOUNDATION</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6 opacity-80">
+                        Relief Mission Foundation works closely with children and needy individuals to provide a new meaning to their lives.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-pink hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="hover:text-brand-pink transition">About Us</a></li>
+                        <li><a href="#programs" class="hover:text-brand-pink transition">Our Programs</a></li>
+                        <li><a href="#impact" class="hover:text-brand-pink transition">Success Stories</a></li>
+                        <li><a href="#donate" class="hover:text-brand-pink transition">Donate</a></li>
+                        <li><a href="#" class="hover:text-brand-pink transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt mt-1 text-brand-pink"></i>
+                            <span>Kotputli, Jaipur (303108), Rajasthan, India</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone-alt text-brand-pink"></i>
+                            <span>+91 7428411323</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-brand-pink"></i>
+                            <span>info@reliefmissionfoundation.org</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6">Newsletter</h4>
+                    <p class="text-sm mb-4 opacity-80">Subscribe to get updates on our latest drives and campaigns.</p>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');" class="flex flex-col space-y-3">
+                        <input type="email" placeholder="Your email address" class="bg-gray-800 border border-gray-700 text-white px-4 py-2 rounded focus:outline-none focus:border-brand-pink transition">
+                        <button type="submit" class="bg-brand-pink text-white px-4 py-2 rounded font-bold hover:bg-brand-purple transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 text-center text-sm opacity-60">
+                <p>&copy; 2025 Relief Mission Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Scripts for Mobile Menu -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
